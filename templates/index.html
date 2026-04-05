@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Prediction</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        img {
+            display: block;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🌦 Weather Prediction</h2>
+
+    <form method="POST">
+        <label>Select Date:</label>
+        <input type="date" name="date" required value="{{ selected_date }}">
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if predictions %}
+    <div class="result">
+        <h3>Results:</h3>
+
+        <!-- 🌈 SEASON IMAGE -->
+        {% if season == "summer" %}
+            <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png" width="80">
+        {% elif season == "winter" %}
+            <img src="https://cdn-icons-png.flaticon.com/512/642/642102.png" width="80">
+        {% elif season == "rainy" %}
+            <img src="https://cdn-icons-png.flaticon.com/512/1163/1163624.png" width="80">
+        {% elif season == "autumn" %}
+            <img src="https://cdn-icons-png.flaticon.com/512/869/869815.png" width="80">
+        {% endif %}
+
+        <p>🌧 Precipitation: {{ predictions['precipitation'] }}</p>
+        <p>💨 Wind: {{ predictions['wind'] }}</p>
+        <p>🌡 Min Temp: {{ predictions['temp_min'] }}</p>
+        <p>🔥 Max Temp: {{ predictions['temp_max'] }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
